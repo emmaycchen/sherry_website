@@ -3,6 +3,8 @@ export type FoodTour = {
   description: string;
   photo: string;
   photoAlt: string;
+  // Added once the tour has its own page.
+  href?: string;
 };
 
 export const foodTours: FoodTour[] = [
@@ -12,6 +14,7 @@ export const foodTours: FoodTour[] = [
       "Often called the “stomach of Taipei”, Ningxia is a compact, food-focused gem of Taipei’s Datong district.",
     photo: "/img/elise.jpg",
     photoAlt: "Girl making a peace sign behind steamers of dumplings",
+    href: "/food-tour/ningxia",
   },
   {
     name: "Ximen Urban Indulgence",

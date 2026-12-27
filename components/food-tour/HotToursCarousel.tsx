@@ -1,7 +1,8 @@
 "use client";
 
-import { motion, type PanInfo } from "motion/react";
+import { motion } from "motion/react";
 import Image from "next/image";
+import Link from "next/link";
 import { useState } from "react";
 import {
   HotTourCard,
@@ -9,6 +10,7 @@ import {
 } from "@/components/food-tour/HotTourCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { FoodTour } from "@/lib/foodTours";
+import { getSwipeStep } from "@/lib/swipe";
 
 type HotToursCarouselProps = {
   tours: FoodTour[];
@@ -16,8 +18,6 @@ type HotToursCarouselProps = {
 
 const arrowClass =
   "-m-[7px] cursor-pointer p-[7px] focus-visible:outline-2 focus-visible:outline-primary";
-
-const minSwipe = 40;
 
 export function HotToursCarousel({ tours }: HotToursCarouselProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -28,11 +28,6 @@ export function HotToursCarousel({ tours }: HotToursCarouselProps) {
   const getPosition = (index: number): HotTourPosition => {
     if (index === activeIndex) return "active";
     return index === (activeIndex + 1) % tours.length ? "next" : "previous";
-  };
-
-  const handlePanEnd = (event: PointerEvent, { offset }: PanInfo) => {
-    if (event.pointerType !== "touch" || Math.abs(offset.x) < minSwipe) return;
-    move(offset.x < 0 ? 1 : -1);
   };
 
   return (
@@ -68,7 +63,10 @@ export function HotToursCarousel({ tours }: HotToursCarouselProps) {
         </button>
       </div>
       <motion.ul
-        onPanEnd={handlePanEnd}
+        onPanEnd={(event, info) => {
+          const step = getSwipeStep(event, info);
+          if (step !== 0) move(step);
+        }}
         className="mt-8 grid touch-pan-y lg:mt-[82px]"
       >
         {tours.map((tour, index) => (
@@ -84,12 +82,21 @@ export function HotToursCarousel({ tours }: HotToursCarouselProps) {
         aria-live="polite"
         className="mx-auto mt-4 grid max-w-[426px] lg:mt-[34px]"
       >
-        {tours.map(({ name, description }, index) => (
+        {tours.map(({ name, description, href }, index) => (
           <p
             key={name}
             className={`col-start-1 row-start-1 leading-6 transition-[opacity,visibility] duration-500 motion-reduce:transition-none ${index === activeIndex ? "" : "invisible opacity-0"}`}
           >
-            {description}
+            {href ? (
+              <Link
+                href={href}
+                className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+              >
+                {description}
+              </Link>
+            ) : (
+              description
+            )}
           </p>
         ))}
       </div>

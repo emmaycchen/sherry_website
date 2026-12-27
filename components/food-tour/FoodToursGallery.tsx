@@ -1,15 +1,15 @@
 "use client";
 
-import { motion, useReducedMotion, type PanInfo } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
+import { getSwipeStep } from "@/lib/swipe";
 
 type FoodToursGalleryProps = {
   photos: { src: string; alt: string }[];
 };
 
 const slideDuration = 5000;
-const minSwipe = 40;
 
 export function FoodToursGallery({ photos }: FoodToursGalleryProps) {
   const [activeIndex, setActiveIndex] = useState(0);
@@ -34,15 +34,13 @@ export function FoodToursGallery({ photos }: FoodToursGalleryProps) {
     setActiveIndex((index + photos.length) % photos.length);
   };
 
-  const handlePanEnd = (event: PointerEvent, { offset }: PanInfo) => {
-    if (event.pointerType !== "touch" || Math.abs(offset.x) < minSwipe) return;
-    select(activeIndex + (offset.x < 0 ? 1 : -1));
-  };
-
   return (
     <div className="w-full sm:max-w-[552px]">
       <motion.ul
-        onPanEnd={handlePanEnd}
+        onPanEnd={(event, info) => {
+          const step = getSwipeStep(event, info);
+          if (step !== 0) select(activeIndex + step);
+        }}
         onPointerEnter={(event) =>
           setIsHovered(event.pointerType === "mouse")
         }

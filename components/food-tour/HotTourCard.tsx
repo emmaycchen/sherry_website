@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import type { FoodTour } from "@/lib/foodTours";
 
 export type HotTourPosition = "previous" | "active" | "next";
@@ -20,8 +21,12 @@ const positions: Record<HotTourPosition, string> = {
 
 const transitionClass = "duration-700 ease-out motion-reduce:transition-none";
 
+// The pseudo-element makes the whole card, photo included, clickable.
+const titleClass =
+  "after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary";
+
 export function HotTourCard({ tour, position, onSelect }: HotTourCardProps) {
-  const { name, photo, photoAlt } = tour;
+  const { name, photo, photoAlt, href } = tour;
   const isActive = position === "active";
 
   return (
@@ -43,14 +48,24 @@ export function HotTourCard({ tour, position, onSelect }: HotTourCardProps) {
       <h3
         className={`mt-7 text-center font-subtitle font-semibold ${isActive ? "text-2xl" : "text-xl xl:text-2xl"}`}
       >
-        <button
-          type="button"
-          aria-current={isActive}
-          onClick={onSelect}
-          className={`after:absolute after:inset-0 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary ${isActive ? "" : "cursor-pointer"}`}
-        >
-          {name}
-        </button>
+        {href ? (
+          <Link
+            href={href}
+            draggable={false}
+            className={`${titleClass} transition-colors hover:text-primary`}
+          >
+            {name}
+          </Link>
+        ) : (
+          <button
+            type="button"
+            aria-current={isActive}
+            onClick={onSelect}
+            className={`${titleClass} ${isActive ? "" : "cursor-pointer"}`}
+          >
+            {name}
+          </button>
+        )}
       </h3>
     </li>
   );
