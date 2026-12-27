@@ -9,6 +9,7 @@
   --color-surface: #e8e8e8;
   --color-border: #c4a69d;
   --color-overlay: #4949498a;
+  --color-overlay-dark: #494949b3;
 }
 
 @theme inline {

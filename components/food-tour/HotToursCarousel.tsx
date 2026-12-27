@@ -5,13 +5,13 @@ import Image from "next/image";
 import { useState } from "react";
 import {
   HotTourCard,
-  type HotTour,
   type HotTourPosition,
 } from "@/components/food-tour/HotTourCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
+import type { FoodTour } from "@/lib/foodTours";
 
 type HotToursCarouselProps = {
-  tours: HotTour[];
+  tours: FoodTour[];
 };
 
 const arrowClass =

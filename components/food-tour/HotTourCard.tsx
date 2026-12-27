@@ -1,16 +1,10 @@
 import Image from "next/image";
-
-export type HotTour = {
-  name: string;
-  description: string;
-  photo: string;
-  photoAlt: string;
-};
+import type { FoodTour } from "@/lib/foodTours";
 
 export type HotTourPosition = "previous" | "active" | "next";
 
 type HotTourCardProps = {
-  tour: HotTour;
+  tour: FoodTour;
   position: HotTourPosition;
   onSelect: () => void;
 };

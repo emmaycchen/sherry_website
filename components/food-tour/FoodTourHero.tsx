@@ -1,11 +1,6 @@
 import Image from "next/image";
+import { TourStats } from "@/components/food-tour/TourStats";
 import { ButtonLink } from "@/components/ui/ButtonLink";
-
-const stats = [
-  { value: "250+", label: "Visitors" },
-  { value: "100+", label: "Food Vendors" },
-  { value: "50+", label: "Tours" },
-];
 
 export function FoodTourHero() {
   return (
@@ -25,21 +20,11 @@ export function FoodTourHero() {
           Taste The Heart of Taipei
         </h1>
         <div className="row-start-4">
-          <ButtonLink href="#hot-tours">More Food Tours</ButtonLink>
+          <ButtonLink href="/food-tour/intro">More Food Tours</ButtonLink>
         </div>
-        <ul className="row-start-6 flex gap-2 font-bold sm:gap-3">
-          {stats.map(({ value, label }) => (
-            <li
-              key={label}
-              className="flex h-[66px] flex-col justify-center border-l-[3px] border-background/40 pl-1.5 whitespace-nowrap sm:h-[90px] sm:border-l-[5px] sm:pl-2"
-            >
-              <p className="text-2xl leading-[1.333] sm:text-[30px]">{value}</p>
-              <p className="text-base leading-[1.333] sm:text-2xl sm:leading-[1.333]">
-                {label}
-              </p>
-            </li>
-          ))}
-        </ul>
+        <div className="row-start-6">
+          <TourStats />
+        </div>
       </div>
     </section>
   );

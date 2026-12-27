@@ -22,6 +22,7 @@
 - surface：#E8E8E8（卡片、容器）
 - border：#C4A69D（邊框、分隔線）
 - overlay：#494949，54% 不透明度（照片上的遮罩）
+- overlay-dark：#494949，70% 不透明度（Food Tour Intro 頁的 Hero 遮罩）
 - 色票定義在 app/globals.css 的 @theme，元件內不要直接寫色碼
 
 ## 字體
