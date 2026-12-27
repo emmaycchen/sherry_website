@@ -4,7 +4,7 @@ import {
   TourContent,
   type TourHighlight,
 } from "@/components/food-tour/TourContent";
-import { TourPageHero } from "@/components/food-tour/TourPageHero";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Ximen Urban Indulgence | Sherry Chang",
@@ -40,11 +40,13 @@ const highlights: TourHighlight[] = [
 export default function XimenPage() {
   return (
     <main className="flex-1">
-      <TourPageHero
+      <PageHero
         title="Ximen Urban Indulgence"
         photo="/img/foodstand.jpg"
         photoAlt="Vendors at a street food stall selling fried taro and sweet potato balls"
         photoPosition="object-[50%_33%]"
+        arrowHref="#tour-content"
+        arrowLabel="Read about this tour"
       />
       <TourContent
         heading="Taipei’s Culinary Heart: Ximen Urban Indulgence"

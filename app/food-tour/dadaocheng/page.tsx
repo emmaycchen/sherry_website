@@ -4,7 +4,7 @@ import {
   TourContent,
   type TourHighlight,
 } from "@/components/food-tour/TourContent";
-import { TourPageHero } from "@/components/food-tour/TourPageHero";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Flavors of Dadaocheng | Sherry Chang",
@@ -34,11 +34,13 @@ const highlights: TourHighlight[] = [
 export default function DadaochengPage() {
   return (
     <main className="flex-1">
-      <TourPageHero
+      <PageHero
         title="Flavors of Dadaocheng"
         photo="/img/eat.jpg"
         photoAlt="Group of guests smiling around a table with drinks and snacks"
         photoPosition="object-[50%_56%]"
+        arrowHref="#tour-content"
+        arrowLabel="Read about this tour"
       />
       <TourContent
         heading="Step Back in Time: Old Taipei’s Culinary Soul “Dadaocheng”"

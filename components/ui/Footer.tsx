@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { serviceLinks } from "@/lib/links";
+import { contactEmail, serviceLinks } from "@/lib/links";
 
 const linkColumns = [
   serviceLinks,
@@ -24,7 +24,7 @@ const contactLinks = [
   },
   {
     label: "Email",
-    href: "mailto:sherrychang318@gmail.com",
+    href: `mailto:${contactEmail}`,
     icon: { src: "/icon/footer-email.svg", width: 28, height: 22 },
   },
 ];

@@ -4,7 +4,7 @@ import {
   TourContent,
   type TourHighlight,
 } from "@/components/food-tour/TourContent";
-import { TourPageHero } from "@/components/food-tour/TourPageHero";
+import { PageHero } from "@/components/ui/PageHero";
 
 export const metadata: Metadata = {
   title: "Ningxia Night Market | Sherry Chang",
@@ -34,11 +34,13 @@ const highlights: TourHighlight[] = [
 export default function NingxiaPage() {
   return (
     <main className="flex-1">
-      <TourPageHero
+      <PageHero
         title="Ningxia Night Market"
         photo="/img/elise.jpg"
         photoAlt="Girl making a peace sign behind steamers of dumplings"
         photoPosition="object-[50%_33%]"
+        arrowHref="#tour-content"
+        arrowLabel="Read about this tour"
       />
       <TourContent
         heading="Taipei’s Culinary Heart: Ningxia Night Market"

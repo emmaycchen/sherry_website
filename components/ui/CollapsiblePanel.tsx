@@ -3,19 +3,19 @@
 import { motion, useReducedMotion } from "motion/react";
 import type { ReactNode } from "react";
 
-type ServicePanelProps = {
+type CollapsiblePanelProps = {
   id?: string;
   isOpen: boolean;
   onSettled?: () => void;
   children: ReactNode;
 };
 
-export function ServicePanel({
+export function CollapsiblePanel({
   id,
   isOpen,
   onSettled,
   children,
-}: ServicePanelProps) {
+}: CollapsiblePanelProps) {
   const reduceMotion = useReducedMotion();
 
   return (

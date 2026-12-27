@@ -1,18 +1,22 @@
 import Image from "next/image";
 
-type TourPageHeroProps = {
+type PageHeroProps = {
   title: string;
   photo: string;
   photoAlt: string;
   photoPosition?: string;
+  arrowHref: string;
+  arrowLabel: string;
 };
 
-export function TourPageHero({
+export function PageHero({
   title,
   photo,
   photoAlt,
   photoPosition = "",
-}: TourPageHeroProps) {
+  arrowHref,
+  arrowLabel,
+}: PageHeroProps) {
   return (
     <section className="relative isolate">
       <Image
@@ -30,8 +34,8 @@ export function TourPageHero({
           {title}
         </h1>
         <a
-          href="#tour-content"
-          aria-label="Read about this tour"
+          href={arrowHref}
+          aria-label={arrowLabel}
           className="focus-visible:outline-2 focus-visible:outline-background"
         >
           <Image

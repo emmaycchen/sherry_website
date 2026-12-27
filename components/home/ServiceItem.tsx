@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { Ref } from "react";
 import { ServiceDivider } from "@/components/home/ServiceDivider";
-import { ServicePanel } from "@/components/home/ServicePanel";
+import { CollapsiblePanel } from "@/components/ui/CollapsiblePanel";
 
 export type Service = {
   name: string;
@@ -51,7 +51,7 @@ export function ServiceItem({
         </button>
       </h3>
       <div className="lg:col-start-2 lg:row-span-2 lg:row-start-2 lg:-mb-4 lg:pt-[37px]">
-        <ServicePanel isOpen={isOpen}>
+        <CollapsiblePanel isOpen={isOpen}>
           <div className="pt-6 lg:pt-0">
             <div className="relative aspect-[328/360] w-full max-w-[328px] overflow-hidden rounded-[20px]">
               <Image
@@ -63,10 +63,10 @@ export function ServiceItem({
               />
             </div>
           </div>
-        </ServicePanel>
+        </CollapsiblePanel>
       </div>
       <div className="leading-[25px]">
-        <ServicePanel id={panelId} isOpen={isOpen} onSettled={onSettled}>
+        <CollapsiblePanel id={panelId} isOpen={isOpen} onSettled={onSettled}>
           <p className="pt-8 lg:pt-[31px]">
             <strong>{tagline}</strong> {description}
           </p>
@@ -90,7 +90,7 @@ export function ServiceItem({
               height={11.25}
             />
           </Link>
-        </ServicePanel>
+        </CollapsiblePanel>
       </div>
     </div>
   );
