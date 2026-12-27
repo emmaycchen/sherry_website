@@ -7,6 +7,7 @@ import "./globals.css";
 const playfairDisplay = Playfair_Display({
   variable: "--font-playfair-display",
   subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 const playfair = Playfair({

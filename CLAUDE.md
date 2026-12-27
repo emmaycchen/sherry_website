@@ -26,7 +26,7 @@
 
 ## 字體
 - 標題（Hero 主標、Contact 大標）：Playfair Display Regular，手機 40px、桌機 64px
-- 區塊標題：Playfair Display Regular，40px
+- 區塊標題：Playfair Display Regular，手機 32px、桌機 40px
 - 副標題：Playfair Medium，手機 18px、桌機 24px
 - 內文：Playfair Display Regular，18px
 - 按鈕：Open Sans Regular 18px，手機 15px、桌機 18px

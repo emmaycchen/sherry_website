@@ -7,8 +7,12 @@ const sizes = {
 };
 
 const variants = {
-  solid: "bg-accent px-[31.5px] text-foreground",
-  outline: "px-[20.5px] text-background ring-2 ring-accent ring-inset",
+  solid:
+    "bg-accent px-[31.5px] text-foreground focus-visible:outline-background",
+  outline:
+    "px-[20.5px] text-background ring-2 ring-accent ring-inset focus-visible:outline-background",
+  outlineDark:
+    "px-[35.5px] text-foreground ring-2 ring-accent ring-inset focus-visible:outline-primary",
 };
 
 type ButtonLinkProps = {
@@ -30,7 +34,7 @@ export function ButtonLink({
     <Link
       href={href}
       onClick={onClick}
-      className={`inline-flex items-center justify-center rounded-full font-sans whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-background ${sizes[size]} ${variants[variant]}`}
+      className={`inline-flex items-center justify-center rounded-full font-sans whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 ${sizes[size]} ${variants[variant]}`}
     >
       {children}
     </Link>

@@ -49,11 +49,14 @@ function holdEdge(
 
   // The browser's own scroll anchoring would compensate a second time.
   root.style.overflowAnchor = "none";
+  // Tells StickyHeader that these scrolls do not come from the visitor.
+  root.dataset.holdingScroll = "";
   frame.postRender(compensate, true);
 
   return () => {
     cancelFrame(compensate);
     root.style.overflowAnchor = "";
+    delete root.dataset.holdingScroll;
   };
 }
 

@@ -1,0 +1,33 @@
+import Image from "next/image";
+
+export type DifferenceReason = {
+  title: string;
+  description: string;
+  photo: string;
+  photoAlt: string;
+  photoPosition?: string;
+};
+
+type DifferenceItemProps = {
+  reason: DifferenceReason;
+};
+
+export function DifferenceItem({ reason }: DifferenceItemProps) {
+  const { title, description, photo, photoAlt, photoPosition = "" } = reason;
+
+  return (
+    <li className="grid gap-4 border-t border-foreground py-6 md:grid-cols-[220px_1fr_150px] md:gap-x-8 lg:grid-cols-[280px_1fr_150px] lg:gap-x-0 xl:grid-cols-[437px_1fr_150px] xl:pr-[82px]">
+      <h3 className="font-subtitle text-lg leading-[25px] font-bold">
+        {title}
+      </h3>
+      <p className="max-w-[411px] text-[15px] leading-[25px]">{description}</p>
+      <Image
+        src={photo}
+        alt={photoAlt}
+        width={150}
+        height={200}
+        className={`h-[140px] w-[150px] rounded-[50px] object-cover ${photoPosition}`}
+      />
+    </li>
+  );
+}

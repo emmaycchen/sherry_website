@@ -14,7 +14,7 @@ export function Hero() {
         className="-z-10 object-cover object-top"
       />
       <div className="absolute inset-0 -z-10 bg-overlay" />
-      <div className="mx-auto flex min-h-[760px] max-w-[1440px] flex-col justify-between gap-16 px-6 pt-10 pb-16 text-background lg:min-h-[calc(100svh-90px)] lg:px-[71px] lg:pt-[104px] lg:pb-[157px]">
+      <div className="mx-auto flex min-h-[760px] max-w-[1440px] flex-col justify-between gap-16 px-6 pt-10 pb-16 text-background lg:min-h-[calc(100svh-75px)] lg:px-[71px] lg:pt-[104px] lg:pb-[157px]">
         <div>
           <h1 className="max-w-[893px] text-[40px] leading-[1.2] lg:text-[64px] lg:leading-[1.333]">
             Taste, Wander, Heal: Mindful Experiences with Sherry

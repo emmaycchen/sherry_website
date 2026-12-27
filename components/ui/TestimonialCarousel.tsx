@@ -5,7 +5,7 @@ import { useRef, useState } from "react";
 import {
   TestimonialCard,
   type Testimonial,
-} from "@/components/home/TestimonialCard";
+} from "@/components/ui/TestimonialCard";
 
 type TestimonialCarouselProps = {
   testimonials: Testimonial[];

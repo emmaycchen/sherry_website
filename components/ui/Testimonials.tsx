@@ -1,5 +1,5 @@
-import type { Testimonial } from "@/components/home/TestimonialCard";
-import { TestimonialCarousel } from "@/components/home/TestimonialCarousel";
+import type { Testimonial } from "@/components/ui/TestimonialCard";
+import { TestimonialCarousel } from "@/components/ui/TestimonialCarousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const testimonials: Testimonial[] = [

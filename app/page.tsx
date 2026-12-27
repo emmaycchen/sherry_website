@@ -2,7 +2,7 @@ import { About } from "@/components/home/About";
 import { Contact } from "@/components/home/Contact";
 import { Hero } from "@/components/home/Hero";
 import { Services } from "@/components/home/Services";
-import { Testimonials } from "@/components/home/Testimonials";
+import { Testimonials } from "@/components/ui/Testimonials";
 
 export default function Home() {
   return (

@@ -5,5 +5,5 @@ type SectionHeadingProps = {
 };
 
 export function SectionHeading({ children }: SectionHeadingProps) {
-  return <h2 className="text-[40px] leading-[1.333]">{children}</h2>;
+  return <h2 className="text-[32px] leading-[1.333] lg:text-[40px]">{children}</h2>;
 }
