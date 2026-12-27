@@ -1,13 +1,16 @@
 import type { Metadata } from "next";
 import { TourCardCarousel } from "@/components/food-tour/TourCardCarousel";
-import { TourContent } from "@/components/food-tour/TourContent";
+import {
+  TourContent,
+  type TourHighlight,
+} from "@/components/food-tour/TourContent";
 import { TourPageHero } from "@/components/food-tour/TourPageHero";
 
 export const metadata: Metadata = {
   title: "Ningxia Night Market | Sherry Chang",
 };
 
-const highlights = [
+const highlights: TourHighlight[] = [
   {
     name: "Fang Chia Chicken Rice",
     chineseName: "方家雞肉飯",
@@ -39,7 +42,9 @@ export default function NingxiaPage() {
       />
       <TourContent
         heading="Taipei’s Culinary Heart: Ningxia Night Market"
-        intro={`Nicknamed "Taipei's Stomach," Ningxia Night Market is a dream come true for first-time travelers seeking an authentic taste of Taiwan. Unlike sprawling, chaotic markets, Ningxia packs over 140 stalls into one straight, easy-to-navigate street. It is highly favored by locals for its historic charm and an impressive density of Michelin Bib Gourmand-recognized street food.`}
+        intro={[
+          `Nicknamed "Taipei's Stomach," Ningxia Night Market is a dream come true for first-time travelers seeking an authentic taste of Taiwan. Unlike sprawling, chaotic markets, Ningxia packs over 140 stalls into one straight, easy-to-navigate street. It is highly favored by locals for its historic charm and an impressive density of Michelin Bib Gourmand-recognized street food.`,
+        ]}
         highlightsIntro="Here are the must-eat highlights you cannot miss:"
         highlights={highlights}
         proTip="Space is tight and lines form fast! Arrive around 5:30 PM on a weekday to beat the heaviest crowds, and remember to bring cash."

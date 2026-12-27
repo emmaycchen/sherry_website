@@ -74,7 +74,6 @@ export function HotToursCarousel({ tours }: HotToursCarouselProps) {
             key={tour.name}
             tour={tour}
             position={getPosition(index)}
-            onSelect={() => setActiveIndex(index)}
           />
         ))}
       </motion.ul>
@@ -87,16 +86,12 @@ export function HotToursCarousel({ tours }: HotToursCarouselProps) {
             key={name}
             className={`col-start-1 row-start-1 leading-6 transition-[opacity,visibility] duration-500 motion-reduce:transition-none ${index === activeIndex ? "" : "invisible opacity-0"}`}
           >
-            {href ? (
-              <Link
-                href={href}
-                className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
-              >
-                {description}
-              </Link>
-            ) : (
-              description
-            )}
+            <Link
+              href={href}
+              className="transition-colors hover:text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            >
+              {description}
+            </Link>
           </p>
         ))}
       </div>

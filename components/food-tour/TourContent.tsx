@@ -2,7 +2,7 @@ import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
-type TourHighlight = {
+export type TourHighlight = {
   name: string;
   chineseName: string;
   description: string;
@@ -10,10 +10,13 @@ type TourHighlight = {
 
 type TourContentProps = {
   heading: string;
-  intro: string;
+  intro: string[];
   highlightsIntro: string;
   highlights: TourHighlight[];
-  proTip: string;
+  closing?: string;
+  proTip?: string;
+  // Full-width text below the main text and the photo.
+  more?: { heading: string; paragraphs: string[] };
   photo: string;
   photoAlt: string;
   photoPosition?: string;
@@ -24,7 +27,9 @@ export function TourContent({
   intro,
   highlightsIntro,
   highlights,
+  closing,
   proTip,
+  more,
   photo,
   photoAlt,
   photoPosition = "",
@@ -33,9 +38,11 @@ export function TourContent({
     <section id="tour-content" className="bg-background">
       <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[71px] lg:pt-[92px] lg:pb-[100px]">
         <SectionHeading>{heading}</SectionHeading>
-        <div className="mt-6 flex flex-col gap-10 lg:mt-11 lg:flex-row lg:justify-between lg:gap-12">
-          <div className="max-w-[775px] space-y-6 leading-6">
-            <p>{intro}</p>
+        <div className="mt-6 grid gap-x-12 leading-6 lg:mt-11 lg:grid-cols-[minmax(0,1fr)_34%]">
+          <div className="max-w-[775px] space-y-6">
+            {intro.map((paragraph) => (
+              <p key={paragraph}>{paragraph}</p>
+            ))}
             <p>{highlightsIntro}</p>
             <ul className="list-disc space-y-6 pl-[27px]">
               {highlights.map(({ name, chineseName, description }) => (
@@ -45,11 +52,22 @@ export function TourContent({
                 </li>
               ))}
             </ul>
-            <p>
-              <strong>Pro Tip:</strong> {proTip}
-            </p>
+            {closing && <p>{closing}</p>}
+            {proTip && (
+              <p>
+                <strong>Pro Tip:</strong> {proTip}
+              </p>
+            )}
           </div>
-          <div className="relative aspect-[440/526] w-full shrink-0 self-start sm:max-w-[440px] lg:mt-1.5 lg:w-[34%]">
+          {more && (
+            <div className="mt-6 space-y-6 lg:col-span-2 lg:row-start-2">
+              <h3 className="font-bold">{more.heading}</h3>
+              {more.paragraphs.map((paragraph) => (
+                <p key={paragraph}>{paragraph}</p>
+              ))}
+            </div>
+          )}
+          <div className="relative mt-10 aspect-[440/526] w-full self-start sm:max-w-[440px] lg:col-start-2 lg:row-start-1 lg:mt-1.5 lg:mb-[55px]">
             <Image
               src={photo}
               alt={photoAlt}
@@ -59,7 +77,7 @@ export function TourContent({
             />
           </div>
         </div>
-        <div className="mt-12 text-center lg:mt-[103px]">
+        <div className="mt-12 text-center">
           <ButtonLink href="/#contact">Book Now</ButtonLink>
         </div>
       </div>

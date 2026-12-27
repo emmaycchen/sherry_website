@@ -6,16 +6,6 @@ type TourCardProps = {
   tour: FoodTour;
 };
 
-const readMoreClass =
-  "mt-auto ml-[23px] flex items-center gap-1 self-start font-subtitle leading-[25px] font-semibold text-accent";
-
-const readMore = (
-  <>
-    Read More
-    <Image src="/icon/arrow-right-accent.svg" alt="" width={20} height={20} />
-  </>
-);
-
 export function TourCard({ tour }: TourCardProps) {
   const { name, description, photo, photoAlt, href } = tour;
 
@@ -36,17 +26,19 @@ export function TourCard({ tour }: TourCardProps) {
       <p className="mt-4 mb-6 text-center leading-6 lg:mt-[39px] lg:mb-9">
         {description}
       </p>
-      {href ? (
-        <Link
-          href={href}
-          aria-label={`Read more about ${name}`}
-          className={`${readMoreClass} focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary`}
-        >
-          {readMore}
-        </Link>
-      ) : (
-        <p className={readMoreClass}>{readMore}</p>
-      )}
+      <Link
+        href={href}
+        aria-label={`Read more about ${name}`}
+        className="mt-auto ml-[23px] flex items-center gap-1 self-start font-subtitle leading-[25px] font-semibold text-accent focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+      >
+        Read More
+        <Image
+          src="/icon/arrow-right-accent.svg"
+          alt=""
+          width={20}
+          height={20}
+        />
+      </Link>
     </div>
   );
 }

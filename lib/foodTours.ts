@@ -3,8 +3,7 @@ export type FoodTour = {
   description: string;
   photo: string;
   photoAlt: string;
-  // Added once the tour has its own page.
-  href?: string;
+  href: string;
 };
 
 export const foodTours: FoodTour[] = [
@@ -22,6 +21,7 @@ export const foodTours: FoodTour[] = [
       "Also known as the “Harajuku of Taipei”, Ximen offers Taiwanese street food, comfort classics and trendy treats. The area comes alive especially at night so it’s the perfect place for grazing and people watching.",
     photo: "/img/foodstand.jpg",
     photoAlt: "Vendors at a street food stall selling fried taro and sweet potato balls",
+    href: "/food-tour/ximen",
   },
   {
     name: "Flavors of Dadaocheng",
@@ -29,5 +29,6 @@ export const foodTours: FoodTour[] = [
       "Discover Taipei’s oldest district centered around historic Dihua street as it is the perfect blend of 19th century architecture and a very vibrant food scene.",
     photo: "/img/eat.jpg",
     photoAlt: "Group of guests smiling around a table with drinks and snacks",
+    href: "/food-tour/dadaocheng",
   },
 ];
