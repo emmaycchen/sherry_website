@@ -31,7 +31,7 @@ export function MoreAboutTaiwan() {
   return (
     <section className="overflow-x-clip bg-background">
       <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[75px] lg:py-[77px]">
-        <SectionHeading>More About Taiwan</SectionHeading>
+        <SectionHeading size="sm">More About Taiwan</SectionHeading>
         <PhotoCarousel photos={photos} initialIndex={2} />
       </div>
     </section>

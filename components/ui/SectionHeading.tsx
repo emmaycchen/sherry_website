@@ -1,9 +1,15 @@
 import type { ReactNode } from "react";
 
-type SectionHeadingProps = {
-  children: ReactNode;
+const sizes = {
+  sm: "text-2xl leading-[1.333] lg:text-4xl lg:leading-[1.333]",
+  md: "text-[32px] leading-[1.333] lg:text-[40px]",
 };
 
-export function SectionHeading({ children }: SectionHeadingProps) {
-  return <h2 className="text-[32px] leading-[1.333] lg:text-[40px]">{children}</h2>;
+type SectionHeadingProps = {
+  children: ReactNode;
+  size?: keyof typeof sizes;
+};
+
+export function SectionHeading({ children, size = "md" }: SectionHeadingProps) {
+  return <h2 className={sizes[size]}>{children}</h2>;
 }

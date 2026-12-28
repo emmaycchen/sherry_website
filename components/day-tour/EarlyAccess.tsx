@@ -6,7 +6,7 @@ export function EarlyAccess() {
     <section className="bg-background-warm">
       <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[78px] lg:pt-[73px] lg:pb-[131px]">
         <div className="text-primary">
-          <SectionHeading>Something special is on the way.</SectionHeading>
+          <SectionHeading size="sm">Something special is on the way.</SectionHeading>
         </div>
         <p className="mt-6 max-w-[1268px] leading-6 lg:mt-9">
           Our new day tour itineraries are currently in the works! Sign up below
