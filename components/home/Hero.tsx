@@ -24,7 +24,7 @@ export function Hero() {
           </p>
         </div>
         <div className="flex flex-wrap gap-x-12 gap-y-4">
-          <ButtonLink href="/#services">Explore My Services</ButtonLink>
+          <ButtonLink href="/#services">Explore My Offerings</ButtonLink>
           <ButtonLink href="/#about" variant="outline">
             About Sherry
           </ButtonLink>

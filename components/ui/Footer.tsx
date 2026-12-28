@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { contactEmail, serviceLinks } from "@/lib/links";
+import { contactEmail, serviceLinks, whatsappHref } from "@/lib/links";
 
 const linkColumns = [
   serviceLinks,
@@ -19,7 +19,7 @@ const contactLinks = [
   },
   {
     label: "WhatsApp",
-    href: "https://wa.me/886975724127",
+    href: whatsappHref,
     icon: { src: "/icon/footer-whatsapp.svg", width: 29, height: 29 },
   },
   {

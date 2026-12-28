@@ -56,7 +56,7 @@ export function Services() {
     <section id="services" className="rounded-t-[20px] bg-background-warm">
       <div className="mx-auto max-w-[1440px] px-6 pt-16 pb-6 lg:px-[71px] lg:pt-[102px] lg:pb-[54px]">
         <div className="mx-auto max-w-[928px] text-center">
-          <SectionHeading>Services</SectionHeading>
+          <SectionHeading>Offerings</SectionHeading>
           <p className="mt-5 leading-6">
             Whether you are looking to explore the hidden corners of Taiwan or
             embark on a deeper journey inward, I offer curated experiences

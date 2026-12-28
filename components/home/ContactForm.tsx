@@ -1,5 +1,6 @@
 "use client";
 
+import { useRouter } from "next/navigation";
 import type { SubmitEvent } from "react";
 import { PreferredDateSelect } from "@/components/home/PreferredDateSelect";
 import { FormField } from "@/components/ui/FormField";
@@ -19,9 +20,16 @@ const timeSlots: SelectOption[] = [
 ];
 
 export function ContactForm() {
-  // TODO: Send the message. For now the browser only checks the fields.
+  const router = useRouter();
+
+  // TODO: Send the message before showing the confirmation page. For now
+  // nothing is sent or saved.
   const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
+    const service = new FormData(event.currentTarget).get("service");
+    router.push(
+      service === "Healing" ? "/confirmation/healing" : "/confirmation/tour",
+    );
   };
 
   return (

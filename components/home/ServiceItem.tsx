@@ -82,7 +82,7 @@ export function ServiceItem({
             href={href}
             className="mt-9 inline-flex items-center lg:mt-[62px] gap-[5px] font-subtitle font-semibold text-accent underline-offset-4 hover:underline focus-visible:underline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-primary"
           >
-            Learn About {name}
+            More About {name}
             <Image
               src="/icon/arrow-right.svg"
               alt=""
