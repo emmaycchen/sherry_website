@@ -4,6 +4,7 @@ import type { ReactNode } from "react";
 const sizes = {
   sm: "h-[33px] w-[127px] text-[15px] lg:text-lg",
   md: "h-[35px] text-[15px] lg:text-lg",
+  lg: "h-[35px] text-[15px] lg:text-xl",
 };
 
 const variants = {

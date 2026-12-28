@@ -1,7 +1,7 @@
 import {
   PhotoCarousel,
   type CarouselPhoto,
-} from "@/components/day-tour/PhotoCarousel";
+} from "@/components/ui/PhotoCarousel";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 
 const photos: CarouselPhoto[] = [
@@ -32,7 +32,9 @@ export function MoreAboutTaiwan() {
     <section className="overflow-x-clip bg-background">
       <div className="mx-auto max-w-[1440px] px-6 py-16 lg:px-[75px] lg:py-[77px]">
         <SectionHeading size="sm">More About Taiwan</SectionHeading>
-        <PhotoCarousel photos={photos} initialIndex={2} />
+        <div className="mt-8 lg:mt-[68px]">
+          <PhotoCarousel photos={photos} initialIndex={2} />
+        </div>
       </div>
     </section>
   );
