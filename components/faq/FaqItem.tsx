@@ -35,7 +35,7 @@ export function FaqItem({ question, defaultOpen, children }: FaqItemProps) {
         </button>
       </h3>
       <CollapsiblePanel id={panelId} isOpen={isOpen}>
-        <p className="pb-6 leading-6">{children}</p>
+        <div className="pb-6 leading-6">{children}</div>
       </CollapsiblePanel>
     </div>
   );

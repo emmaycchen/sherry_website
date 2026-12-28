@@ -61,6 +61,60 @@ const faqs: { question: string; answer: ReactNode }[] = [
       </>
     ),
   },
+  {
+    question: "How do I book and pay for a healing session?",
+    answer: (
+      <>
+        <p>
+          Once you inquire, I will reach out within 48 hours to schedule a time
+          for your session, either in person or via Zoom.
+        </p>
+        <p className="font-bold">Pricing</p>
+        <ul className="list-disc pl-[27px]">
+          <li>
+            <strong>1st Session:</strong> Free of charge
+          </li>
+          <li>
+            <strong>2nd Session:</strong> Pay-what-you-can donation
+          </li>
+          <li>
+            <strong>Ongoing Sessions:</strong> NT$1,800 per hour
+          </li>
+        </ul>
+        <p className="mt-6">
+          <strong>Payment Options</strong> I currently accept bank transfers,
+          LINE Pay, and cash. Full payment details will be included in your
+          confirmation email.
+        </p>
+      </>
+    ),
+  },
+  {
+    question: "What is the cancellation policy for healing sessions?",
+    answer: (
+      <div className="space-y-6">
+        <p>
+          <strong>24+ Hours’ Notice:</strong> Cancellations or rescheduling
+          requests made at least 24 hours before your appointment are free of
+          charge. Any prepaid fees will be refunded or credited toward a future
+          session.
+        </p>
+        <p>
+          <strong>Less Than 24 Hours’ Notice:</strong> Cancellations or
+          rescheduling requests made within 24 hours of your appointment will be
+          charged 50% of the session fee.
+        </p>
+        <p>
+          <strong>No-Shows:</strong> Missing an appointment without prior notice
+          will result in a charge for the full session fee.
+        </p>
+        <p>
+          <strong>Emergencies:</strong> Life happens. If an emergency comes up,
+          please reach out as soon as possible and we can work something out.
+        </p>
+      </div>
+    ),
+  },
 ];
 
 export function Faqs() {
