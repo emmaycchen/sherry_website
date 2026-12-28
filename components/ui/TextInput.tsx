@@ -19,7 +19,7 @@ export function TextInput({
       autoComplete={autoComplete}
       placeholder={placeholder}
       required
-      className="h-[45px] w-full rounded-[10px] border border-foreground px-[22px] font-sans text-base placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-primary"
+      className="h-10 w-full rounded-[10px] border border-foreground px-[19px] font-sans text-base placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-primary"
     />
   );
 }
