@@ -26,19 +26,23 @@ export function HotTourCard({ tour, position }: HotTourCardProps) {
 
   return (
     <li
-      className={`relative col-start-1 row-start-1 w-full transition-[width,margin,opacity,visibility] ${transitionClass} ${positions[position]}`}
+      className={`group relative col-start-1 row-start-1 w-full transition-[width,margin,opacity,visibility] ${transitionClass} ${positions[position]}`}
     >
       <div
         className={`relative aspect-[522/577] transition-[aspect-ratio] ${transitionClass} ${isActive ? "" : "lg:aspect-[300/420]"}`}
       >
-        <Image
-          src={photo}
-          alt={photoAlt}
-          fill
-          draggable={false}
-          sizes="(min-width: 1024px) 522px, 100vw"
-          className="object-cover"
-        />
+        {/* Hover effects live on this inner layer so they keep their own speed. */}
+        <div className="absolute inset-0 overflow-hidden transition-[translate,box-shadow] duration-300 ease-out group-hover:shadow-xl motion-safe:group-hover:-translate-y-1.5">
+          <Image
+            src={photo}
+            alt={photoAlt}
+            fill
+            draggable={false}
+            sizes="(min-width: 1024px) 522px, 100vw"
+            className="object-cover transition-[scale] duration-500 ease-out motion-safe:group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
+        </div>
       </div>
       <h3
         className={`mt-7 text-center font-subtitle font-semibold ${isActive ? "text-2xl" : "text-xl xl:text-2xl"}`}
