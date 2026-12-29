@@ -1,11 +1,12 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import type { SubmitEvent } from "react";
+import { useState, type SubmitEvent } from "react";
 import { PreferredDateSelect } from "@/components/home/PreferredDateSelect";
 import { FormField } from "@/components/ui/FormField";
 import { SelectInput, type SelectOption } from "@/components/ui/SelectInput";
 import { TextInput } from "@/components/ui/TextInput";
+import { sendContact } from "@/lib/sendContact";
 
 const services: SelectOption[] = [
   { value: "Food Tour", label: "Food Tour" },
@@ -21,15 +22,30 @@ const timeSlots: SelectOption[] = [
 
 export function ContactForm() {
   const router = useRouter();
+  const [pending, setPending] = useState(false);
+  const [error, setError] = useState("");
 
-  // TODO: Send the message before showing the confirmation page. For now
-  // nothing is sent or saved.
-  const handleSubmit = (event: SubmitEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
-    const service = new FormData(event.currentTarget).get("service");
-    router.push(
-      service === "Healing" ? "/confirmation/healing" : "/confirmation/tour",
-    );
+    const formData = new FormData(event.currentTarget);
+    setPending(true);
+    setError("");
+
+    try {
+      const result = await sendContact(formData);
+      if (result.ok) {
+        router.push(
+          formData.get("service") === "Healing"
+            ? "/confirmation/healing"
+            : "/confirmation/tour",
+        );
+        return;
+      }
+      setError(result.message);
+    } catch {
+      setError("Something went wrong. Please try again.");
+    }
+    setPending(false);
   };
 
   return (
@@ -81,12 +97,20 @@ export function ContactForm() {
           />
         </FormField>
       </div>
-      <button
-        type="submit"
-        className="mt-3 h-[33px] w-full cursor-pointer rounded-full bg-accent font-sans text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary lg:mt-[49px] lg:text-lg"
-      >
-        Submit
-      </button>
+      <div className="lg:mt-[49px]">
+        <button
+          type="submit"
+          disabled={pending}
+          className="mt-3 h-[33px] w-full cursor-pointer rounded-full bg-accent font-sans text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60 lg:mt-0 lg:text-lg"
+        >
+          {pending ? "Sending..." : "Submit"}
+        </button>
+        {error && (
+          <p role="alert" className="mt-2 text-center text-red-600">
+            {error}
+          </p>
+        )}
+      </div>
     </form>
   );
 }
