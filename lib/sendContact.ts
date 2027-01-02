@@ -2,109 +2,199 @@
 
 import { google } from "googleapis";
 import { Resend } from "resend";
-import { z } from "zod";
+import {
+  contactSchema,
+  findFoodTour,
+  formatPrice,
+  getFoodTourTotal,
+  timeSlots,
+  unsurePriceNote,
+  unsureTour,
+  type ContactData,
+} from "@/lib/contactSchema";
+import { contactEmail } from "@/lib/links";
 
-const TIMES = {
-  morning: "11:00-14:00",
-  afternoon: "14:00-17:00",
-  evening: "17:00-20:00",
-} as const;
+// The choices that depend on the service. Empty when they do not apply.
+function getBooking(data: ContactData) {
+  const foodTour =
+    data.service === "Food Tour" ? findFoodTour(data.tour) : undefined;
+  const isUnsure = data.service === "Food Tour" && !foodTour;
+  const hasGuests = data.service === "Food Tour" || data.service === "Day Tour";
 
-const schema = z.object({
-  service: z.enum(["Food Tour", "Day Tour", "Healing"], {
-    message: "Please select a service.",
-  }),
-  name: z.string().trim().min(1, "Please enter your name.").max(100),
-  phone: z.string().trim().min(6, "Please enter a valid phone number.").max(30),
-  email: z.string().trim().email("Please enter a valid email."),
-  "preferred-date": z.string().trim().min(1, "Please select a date."),
-  "preferred-time": z.enum(["morning", "afternoon", "evening"], {
-    message: "Please select a time.",
-  }),
-  message: z.string().trim().max(2000).default(""),
-});
+  const slot =
+    "preferred-time" in data ? timeSlots[data["preferred-time"]] : undefined;
+
+  return {
+    tour: isUnsure
+      ? unsureTour.name
+      : (foodTour?.name ?? (data.service === "Day Tour" ? data.tour : "")),
+    isUnsure,
+    adults: hasGuests ? data.adults : "",
+    children: hasGuests ? data.children : "",
+    date: "preferred-date" in data ? data["preferred-date"] : "",
+    time: slot?.hours ?? "",
+    timeWithName: slot ? `${slot.name} ${slot.hours}` : "",
+    // Worked out here, never taken from the browser.
+    total: foodTour
+      ? getFoodTourTotal(foodTour, hasGuests ? data.adults : 0)
+      : "",
+  } as const;
+}
+
+type Booking = ReturnType<typeof getBooking>;
+
+async function saveToSheet(data: ContactData, booking: Booking) {
+  const auth = new google.auth.GoogleAuth({
+    credentials: {
+      client_email: process.env.GOOGLE_CLIENT_EMAIL,
+      private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
+    },
+    scopes: ["https://www.googleapis.com/auth/spreadsheets"],
+  });
+  const sheets = google.sheets({ version: "v4", auth });
+
+  await sheets.spreadsheets.values.append({
+    spreadsheetId: process.env.GOOGLE_SHEET_ID,
+    range: "Contacts!A:L",
+    valueInputOption: "RAW",
+    requestBody: {
+      // Matches the sheet's columns. Add new ones at the end.
+      values: [
+        [
+          new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }),
+          data.service,
+          data.name,
+          data.phone,
+          data.email,
+          booking.date,
+          booking.time,
+          data.message,
+          booking.tour,
+          booking.adults,
+          booking.children,
+          booking.total,
+        ],
+      ],
+    },
+  });
+}
+
+// One line per field, without the ones that were left empty.
+function toLines(fields: [label: string, value: string | number][]): string {
+  return fields
+    .filter(([, value]) => value !== "" && value !== 0)
+    .map(([label, value]) => `${label}${value}`)
+    .join("\n");
+}
+
+async function sendEmail(email: {
+  to: string;
+  replyTo: string;
+  subject: string;
+  text: string;
+}) {
+  const resend = new Resend(process.env.RESEND_API_KEY);
+  const { error } = await resend.emails.send({
+    from: process.env.CONTACT_FROM!,
+    ...email,
+  });
+  if (error) throw new Error(error.message);
+}
+
+function notifySherry(data: ContactData, booking: Booking) {
+  const isFoodTour = data.service === "Food Tour";
+
+  return sendEmail({
+    to: process.env.CONTACT_TO!,
+    replyTo: data.email,
+    subject: `New inquiry: ${data.service} (${data.name})`,
+    text: toLines([
+      ["Service: ", data.service],
+      ["Tour: ", booking.tour],
+      [isFoodTour ? "Age 5 and over: " : "Adult: ", booking.adults],
+      [isFoodTour ? "Under 5 (free): " : "Child: ", booking.children],
+      ["Preferred Date: ", booking.date],
+      ["Preferred Time: ", booking.timeWithName],
+      ["Total: ", booking.total && formatPrice(booking.total)],
+      ["Name: ", data.name],
+      ["Phone: ", data.phone],
+      ["Email: ", data.email],
+      ["\n", data.message],
+    ]),
+  });
+}
+
+// Leaves the message out: anyone can enter someone else's address, so the form
+// must not pass on free text.
+function confirmToGuest(data: ContactData, booking: Booking) {
+  const isFoodTour = data.service === "Food Tour";
+  const intro = [
+    "Thank you for reaching out! I’ve received your request and will get back to you within 48 hours.",
+    data.service !== "Questions" && "This is not a final confirmation yet.",
+  ]
+    .filter(Boolean)
+    .join(" ");
+
+  return sendEmail({
+    to: data.email,
+    replyTo: contactEmail,
+    subject: "Thank you for reaching out | Sherry Chang",
+    text: [
+      `Hi ${data.name},`,
+      intro,
+      toLines([
+        ["Service: ", data.service],
+        ["Tour: ", booking.tour],
+        [isFoodTour ? "Age 5 and over: " : "Adult: ", booking.adults],
+        [isFoodTour ? "Under 5 (free): " : "Child: ", booking.children],
+        ["Preferred Date: ", booking.date],
+        ["Preferred Time: ", booking.time],
+        ["Total: ", booking.total && formatPrice(booking.total)],
+        ["", booking.isUnsure ? unsurePriceNote : ""],
+        ["Name: ", data.name],
+        ["Phone: ", data.phone],
+        ["Email: ", data.email],
+      ]),
+      "Sherry Chang\nwww.sherrychang318.com",
+    ].join("\n\n"),
+  });
+}
+
+function logFailure(step: string, reason: unknown) {
+  console.error(
+    `❌ ${step}失敗：`,
+    reason instanceof Error ? reason.message : reason,
+  );
+}
 
 export async function sendContact(
   formData: FormData,
 ): Promise<{ ok: boolean; message: string }> {
-  console.log("📨 收到表單送出");
-
-  const parsed = schema.safeParse(Object.fromEntries(formData));
+  const parsed = contactSchema.safeParse(Object.fromEntries(formData));
   if (!parsed.success) {
-    console.log("❌ 欄位檢查失敗：", parsed.error.issues[0].message);
     return { ok: false, message: parsed.error.issues[0].message };
   }
 
-  const d = parsed.data;
-  const date = d["preferred-date"];
-  const time = TIMES[d["preferred-time"]];
+  const data = parsed.data;
+  const booking = getBooking(data);
 
-  const saveToSheet = async () => {
-    const auth = new google.auth.GoogleAuth({
-      credentials: {
-        client_email: process.env.GOOGLE_CLIENT_EMAIL,
-        private_key: process.env.GOOGLE_PRIVATE_KEY?.replace(/\\n/g, "\n"),
-      },
-      scopes: ["https://www.googleapis.com/auth/spreadsheets"],
-    });
-    const sheets = google.sheets({ version: "v4", auth });
+  const [sheet, email] = await Promise.allSettled([
+    saveToSheet(data, booking),
+    notifySherry(data, booking),
+  ]);
+  if (sheet.status === "rejected") logFailure("試算表", sheet.reason);
+  if (email.status === "rejected") logFailure("通知信", email.reason);
 
-    const res = await sheets.spreadsheets.values.append({
-      spreadsheetId: process.env.GOOGLE_SHEET_ID,
-      range: "Contacts!A:H",
-      valueInputOption: "RAW",
-      requestBody: {
-        values: [
-          [
-            new Date().toLocaleString("zh-TW", { timeZone: "Asia/Taipei" }),
-            d.service,
-            d.name,
-            d.phone,
-            d.email,
-            date,
-            time,
-            d.message,
-          ],
-        ],
-      },
-    });
-
-    console.log("✅ 試算表寫入位置：", res.data.updates?.updatedRange);
-    console.log("✅ 試算表編號：", process.env.GOOGLE_SHEET_ID);
-  };
-
-  const sendEmail = async () => {
-    const resend = new Resend(process.env.RESEND_API_KEY);
-    const { error } = await resend.emails.send({
-      from: process.env.CONTACT_FROM!,
-      to: process.env.CONTACT_TO!,
-      replyTo: d.email,
-      subject: `新詢問：${d.service}（${d.name}）`,
-      text: [
-        `服務：${d.service}`,
-        `姓名：${d.name}`,
-        `電話：${d.phone}`,
-        `信箱：${d.email}`,
-        `日期：${date}`,
-        `時段：${time}`,
-        "",
-        d.message,
-      ].join("\n"),
-    });
-    if (error) throw new Error(error.message);
-    console.log("✅ 信件已寄出");
-  };
-
-  const results = await Promise.allSettled([saveToSheet(), sendEmail()]);
-  const labels = ["試算表", "寄信"];
-  results.forEach((r, i) => {
-    if (r.status === "rejected") {
-      console.log(`❌ ${labels[i]}失敗：`, r.reason?.message ?? r.reason);
-    }
-  });
-
-  if (results.every((r) => r.status === "rejected")) {
+  // Only a request that reached Sherry one way or the other counts as sent.
+  if (sheet.status === "rejected" && email.status === "rejected") {
     return { ok: false, message: "Something went wrong. Please try again." };
   }
+
+  try {
+    await confirmToGuest(data, booking);
+  } catch (error) {
+    logFailure("客人確認信", error);
+  }
+
   return { ok: true, message: "" };
 }

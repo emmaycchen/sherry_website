@@ -1,44 +1,103 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useState, type SubmitEvent } from "react";
-import { PreferredDateSelect } from "@/components/home/PreferredDateSelect";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useLayoutEffect, useRef, useState, type SubmitEvent } from "react";
+import { DateTimeFields } from "@/components/home/DateTimeFields";
+import { DayTourFields } from "@/components/home/DayTourFields";
+import { FoodTourFields } from "@/components/home/FoodTourFields";
 import { FormField } from "@/components/ui/FormField";
 import { SelectInput, type SelectOption } from "@/components/ui/SelectInput";
 import { TextInput } from "@/components/ui/TextInput";
+import {
+  contactSchema,
+  defaultService,
+  findFoodTour,
+  findService,
+  services,
+  type ServiceName,
+} from "@/lib/contactSchema";
 import { sendContact } from "@/lib/sendContact";
 
-const services: SelectOption[] = [
-  { value: "Food Tour", label: "Food Tour" },
-  { value: "Day Tour", label: "Day Tour" },
-  { value: "Healing", label: "Healing" },
-];
+const serviceOptions: SelectOption[] = services.map(({ name }) => ({
+  value: name,
+  label: name,
+}));
 
-const timeSlots: SelectOption[] = [
-  { value: "morning", label: "Morning 11:00-14:00" },
-  { value: "afternoon", label: "Afternoon 14:00-17:00" },
-  { value: "evening", label: "Evening 17:00-20:00" },
-];
+const confirmationPages: Record<ServiceName, string> = {
+  "Day Tour": "/confirmation/tour",
+  "Food Tour": "/confirmation/tour",
+  Healing: "/confirmation/healing",
+  Questions: "/confirmation/questions",
+};
 
 export function ContactForm() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+  const requestedService = findService(searchParams.get("service"))?.name;
+  const requestedTour = findFoodTour(searchParams.get("tour"))?.slug ?? "";
+
+  const [service, setService] = useState<ServiceName>(
+    requestedService ?? defaultService,
+  );
+  const [initialTour, setInitialTour] = useState<string>(requestedTour);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
+
+  // Next.js keeps this form alive while other pages are open, so a booking
+  // link can bring the visitor back to it. Each such visit applies the link's
+  // choices again and leaves the contact details as they were.
+  const visit = `${router.bfcacheId}?${searchParams}`;
+  const [lastVisit, setLastVisit] = useState(visit);
+  const [fieldsKey, setFieldsKey] = useState(visit);
+  if (visit !== lastVisit) {
+    setLastVisit(visit);
+    if (requestedService) {
+      setService(requestedService);
+      setInitialTour(requestedTour);
+      setFieldsKey(visit);
+      setError("");
+    }
+  }
+
+  // For the same reason, a sent form is emptied once the visitor leaves.
+  const isSent = useRef(false);
+  const [formKey, setFormKey] = useState(0);
+  useLayoutEffect(
+    () => () => {
+      if (!isSent.current) return;
+      isSent.current = false;
+      setService(defaultService);
+      setInitialTour("");
+      setPending(false);
+      setFormKey((key) => key + 1);
+    },
+    [],
+  );
+
+  const handleServiceChange = (value: string) => {
+    const next = services.find(({ name }) => name === value);
+    if (!next) return;
+    setService(next.name);
+    setInitialTour("");
+    setError("");
+  };
 
   const handleSubmit = async (event: SubmitEvent<HTMLFormElement>) => {
     event.preventDefault();
     const formData = new FormData(event.currentTarget);
+    const parsed = contactSchema.safeParse(Object.fromEntries(formData));
+    if (!parsed.success) {
+      setError(parsed.error.issues[0].message);
+      return;
+    }
     setPending(true);
     setError("");
 
     try {
       const result = await sendContact(formData);
       if (result.ok) {
-        router.push(
-          formData.get("service") === "Healing"
-            ? "/confirmation/healing"
-            : "/confirmation/tour",
-        );
+        isSent.current = true;
+        router.push(confirmationPages[parsed.data.service]);
         return;
       }
       setError(result.message);
@@ -48,24 +107,38 @@ export function ContactForm() {
     setPending(false);
   };
 
+  const isQuestion = service === "Questions";
+
   return (
     <form
+      key={formKey}
       method="post"
       onSubmit={handleSubmit}
-      className="grid content-start gap-[29px]"
+      className="grid grid-cols-[minmax(0,1fr)] content-start gap-[29px]"
     >
-      <FormField id="service" label="What Services">
-        <SelectInput id="service" options={services} />
+      <FormField id="service" label="I want to take">
+        <SelectInput
+          id="service"
+          options={serviceOptions}
+          value={service}
+          onChange={handleServiceChange}
+        />
       </FormField>
+      {service === "Food Tour" && (
+        <FoodTourFields key={fieldsKey} initialTour={initialTour} />
+      )}
+      {service === "Day Tour" && <DayTourFields key={fieldsKey} />}
+      {service === "Healing" && <DateTimeFields key={fieldsKey} />}
       <FormField id="name" label="Your Name">
         <TextInput id="name" autoComplete="name" placeholder="Johnny Depp" />
       </FormField>
-      <FormField id="phone" label="Phone">
+      <FormField id="phone" label="Phone (Optional)">
         <TextInput
           id="phone"
           type="tel"
           autoComplete="tel"
           placeholder="+886 911222334"
+          required={false}
         />
       </FormField>
       <FormField id="email" label="Email">
@@ -76,32 +149,22 @@ export function ContactForm() {
           placeholder="johnny@gmail.com"
         />
       </FormField>
-      <div className="grid gap-x-[21px] gap-y-[29px] sm:grid-cols-[minmax(305px,1fr)_minmax(0,1fr)] lg:mt-3 lg:grid-cols-1 xl:grid-cols-[minmax(305px,1fr)_minmax(0,1fr)]">
-        <FormField id="preferred-date" label="Preferred Date">
-          <PreferredDateSelect id="preferred-date" />
-        </FormField>
-        <FormField id="preferred-time" label="Preferred Time">
-          <SelectInput
-            id="preferred-time"
-            placeholder="Select a time"
-            options={timeSlots}
-          />
-        </FormField>
-      </div>
-      <div className="lg:mt-[27px]">
-        <FormField id="message" label="Message (Optional)">
-          <textarea
-            id="message"
-            name="message"
-            className="block h-[120px] w-full resize-y rounded-[10px] border border-foreground px-[19px] py-3 font-sans text-base focus-visible:outline-2 focus-visible:outline-primary"
-          />
-        </FormField>
-      </div>
-      <div className="lg:mt-[49px]">
+      <FormField
+        id="message"
+        label={isQuestion ? "Message" : "Message (Optional)"}
+      >
+        <textarea
+          id="message"
+          name="message"
+          required={isQuestion}
+          className="block h-[120px] w-full resize-y rounded-[10px] border border-foreground px-[19px] py-3 font-sans text-base focus-visible:outline-2 focus-visible:outline-primary"
+        />
+      </FormField>
+      <div>
         <button
           type="submit"
           disabled={pending}
-          className="mt-3 h-[33px] w-full cursor-pointer rounded-full bg-accent font-sans text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60 lg:mt-0 lg:text-lg"
+          className="mt-3 h-[33px] w-full cursor-pointer rounded-full bg-accent font-sans text-[15px] text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary disabled:cursor-wait disabled:opacity-60 lg:text-lg"
         >
           {pending ? "Sending..." : "Submit"}
         </button>

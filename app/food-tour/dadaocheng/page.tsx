@@ -43,6 +43,7 @@ export default function DadaochengPage() {
         arrowLabel="Read about this tour"
       />
       <TourContent
+        tourSlug="dadaocheng"
         heading="Step Back in Time: Old Taipei’s Culinary Soul “Dadaocheng”"
         intro={[
           "If Ximen is Taipei’s neon-drenched future, Dadaocheng is its beautifully preserved heart. Nestled along the Tamsui River, this historic merchant district perfectly fuses century-old heritage with a thriving modern creative scene. Walking down Dihua Street, the air is thick with the nostalgic aromas of roasted tea leaves, Chinese medicinal herbs, and dried seafood. For a food tour, Dadaocheng offers a completely unique experience: the chance to taste authentic, slow-cooked Taiwanese comfort food exactly as it tasted generations ago.",

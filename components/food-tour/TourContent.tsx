@@ -1,6 +1,8 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { SectionHeading } from "@/components/ui/SectionHeading";
+import type { FoodTourSlug } from "@/lib/foodTours";
+import { getFoodTourBookingHref } from "@/lib/links";
 
 export type TourHighlight = {
   name: string;
@@ -9,6 +11,7 @@ export type TourHighlight = {
 };
 
 type TourContentProps = {
+  tourSlug: FoodTourSlug;
   heading: string;
   intro: string[];
   highlightsIntro: string;
@@ -23,6 +26,7 @@ type TourContentProps = {
 };
 
 export function TourContent({
+  tourSlug,
   heading,
   intro,
   highlightsIntro,
@@ -78,7 +82,9 @@ export function TourContent({
           </div>
         </div>
         <div className="mt-12 text-center">
-          <ButtonLink href="/#contact">Book Now</ButtonLink>
+          <ButtonLink href={getFoodTourBookingHref(tourSlug)}>
+            Book Now
+          </ButtonLink>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { FadeIn } from "@/components/ui/FadeIn";
+import { healingBookingHref } from "@/lib/links";
 
 export function MeetSherry() {
   return (
@@ -52,7 +53,7 @@ export function MeetSherry() {
           </div>
         </div>
         <div className="mt-16 text-center lg:mt-[79px] xl:pr-[18px]">
-          <ButtonLink href="/#contact" size="lg">
+          <ButtonLink href={healingBookingHref} size="lg">
             Book an Appointment
           </ButtonLink>
         </div>

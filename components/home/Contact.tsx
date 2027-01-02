@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { Suspense } from "react";
 import { ContactForm } from "@/components/home/ContactForm";
 
 export function Contact() {
@@ -34,7 +35,10 @@ export function Contact() {
               sherrychang318@gmail.com
             </a>
           </div>
-          <ContactForm />
+          {/* The form reads the URL, which is only known in the browser. */}
+          <Suspense fallback={<div className="min-h-[600px]" />}>
+            <ContactForm />
+          </Suspense>
         </div>
       </div>
     </section>

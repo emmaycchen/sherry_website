@@ -9,20 +9,35 @@ type SelectInputProps = {
   id: string;
   options: SelectOption[];
   placeholder?: string;
+  required?: boolean;
+  // Pass both to control the choice from outside.
+  value?: string;
+  onChange?: (value: string) => void;
 };
 
-export function SelectInput({ id, options, placeholder }: SelectInputProps) {
+export function SelectInput({
+  id,
+  options,
+  placeholder,
+  required = true,
+  value: selected,
+  onChange,
+}: SelectInputProps) {
   return (
     <div className="relative">
       <select
         id={id}
         name={id}
-        required
-        defaultValue={placeholder ? "" : undefined}
-        className="h-10 w-full cursor-pointer appearance-none truncate rounded-[10px] border border-foreground bg-background pr-12 pl-[19px] font-sans text-base invalid:text-foreground/40 focus-visible:outline-2 focus-visible:outline-primary"
+        required={required}
+        value={selected}
+        defaultValue={
+          selected === undefined && placeholder ? "" : undefined
+        }
+        onChange={onChange && ((event) => onChange(event.target.value))}
+        className="h-10 w-full cursor-pointer appearance-none truncate rounded-[10px] border border-foreground bg-background pr-12 pl-[19px] font-sans text-base invalid:text-foreground/40 has-[option[value='']:checked]:text-foreground/40 focus-visible:outline-2 focus-visible:outline-primary"
       >
         {placeholder && (
-          <option value="" disabled>
+          <option value="" disabled={required}>
             {placeholder}
           </option>
         )}

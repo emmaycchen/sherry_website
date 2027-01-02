@@ -43,6 +43,7 @@ export default function NingxiaPage() {
         arrowLabel="Read about this tour"
       />
       <TourContent
+        tourSlug="ningxia"
         heading="Taipei’s Culinary Heart: Ningxia Night Market"
         intro={[
           `Nicknamed "Taipei's Stomach," Ningxia Night Market is a dream come true for first-time travelers seeking an authentic taste of Taiwan. Unlike sprawling, chaotic markets, Ningxia packs over 140 stalls into one straight, easy-to-navigate street. It is highly favored by locals for its historic charm and an impressive density of Michelin Bib Gourmand-recognized street food.`,

@@ -3,6 +3,7 @@ type TextInputProps = {
   type?: "text" | "tel" | "email";
   autoComplete: string;
   placeholder: string;
+  required?: boolean;
 };
 
 export function TextInput({
@@ -10,6 +11,7 @@ export function TextInput({
   type = "text",
   autoComplete,
   placeholder,
+  required = true,
 }: TextInputProps) {
   return (
     <input
@@ -18,7 +20,7 @@ export function TextInput({
       type={type}
       autoComplete={autoComplete}
       placeholder={placeholder}
-      required
+      required={required}
       className="h-10 w-full rounded-[10px] border border-foreground px-[19px] font-sans text-base placeholder:text-foreground/40 focus-visible:outline-2 focus-visible:outline-primary"
     />
   );

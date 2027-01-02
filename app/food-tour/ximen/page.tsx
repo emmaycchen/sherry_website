@@ -49,6 +49,7 @@ export default function XimenPage() {
         arrowLabel="Read about this tour"
       />
       <TourContent
+        tourSlug="ximen"
         heading="Taipei’s Culinary Heart: Ximen Urban Indulgence"
         intro={[
           `Ximending is famously dubbed the "Harajuku of Taipei," but as the sun sets, this historic, neon-soaked pedestrian district transforms into one of the city's most electric evening food hubs. Melding a high-energy youth culture with decades-old culinary heritage, Ximen Night Market offers a compact, thrilling street-food safari right outside the MRT station.`,

@@ -10,6 +10,7 @@ import {
 } from "@/components/food-tour/HotTourCard";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import type { FoodTour } from "@/lib/foodTours";
+import { getFoodTourBookingHref } from "@/lib/links";
 import { getSwipeStep } from "@/lib/swipe";
 
 type HotToursCarouselProps = {
@@ -96,7 +97,10 @@ export function HotToursCarousel({ tours }: HotToursCarouselProps) {
         ))}
       </div>
       <div className="mt-10 text-center lg:mt-[72px]">
-        <ButtonLink href="/#contact" variant="outlineDark">
+        <ButtonLink
+          href={getFoodTourBookingHref(tours[activeIndex].slug)}
+          variant="outlineDark"
+        >
           Book Now
         </ButtonLink>
       </div>

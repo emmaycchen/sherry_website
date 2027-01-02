@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { ButtonLink } from "@/components/ui/ButtonLink";
 import { ParallaxBackground } from "@/components/ui/ParallaxBackground";
+import { healingBookingHref } from "@/lib/links";
 
 export function HealingHero() {
   return (
@@ -24,7 +25,7 @@ export function HealingHero() {
           From Disconnected to Balanced
         </p>
         <div className="mt-12 text-center lg:mt-[102px]">
-          <ButtonLink href="/#contact">Book an Appointment</ButtonLink>
+          <ButtonLink href={healingBookingHref}>Book an Appointment</ButtonLink>
         </div>
       </div>
     </section>
